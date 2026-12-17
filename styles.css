@@ -1,0 +1,346 @@
+:root {
+	color-scheme: dark;
+	--bg: #120024;
+	--text: #ede4f1;
+	--text-strong: #ffffff;
+	--text-muted: #c7b6d4;
+	--link: #d4a5ec;
+	--link-hover: #ebd1f8;
+	--accent: #914db3;
+	--accent-hover: #9c57bf;
+	--border-subtle: rgba(212, 165, 236, 0.35);
+	--surface-outline: rgba(18, 0, 36, 0.55);
+	--surface-outline-hover: rgba(145, 77, 179, 0.24);
+	--font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	overflow-x: clip;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg);
+	background-image:
+		radial-gradient(ellipse at center, rgba(18, 0, 36, 0.56) 0%, rgba(18, 0, 36, 0.88) 100%),
+		url('./assets/bg.jpg');
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	color: var(--text);
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	font-weight: 300;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--link);
+	text-decoration: none;
+	transition: color 180ms ease;
+}
+
+a:hover {
+	color: var(--link-hover);
+}
+
+:focus-visible {
+	outline: 2px solid var(--link);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	left: 1rem;
+	top: -4rem;
+	z-index: 100;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
+	background-color: var(--accent);
+	color: var(--text-strong);
+	font-weight: 600;
+	transition: top 150ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+	top: 1rem;
+	color: var(--text-strong);
+}
+
+.hero {
+	flex: 1 0 auto;
+	width: 100%;
+	max-width: 52rem;
+	margin-inline: auto;
+	padding: clamp(1.5rem, 4vh, 2.75rem) 1.25rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.hero__logo {
+	display: block;
+	width: min(100%, 440px);
+	height: auto;
+	margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.hero__copy {
+	max-width: 640px;
+	font-size: clamp(1rem, 1.4vw, 1.15rem);
+	line-height: 1.62;
+	color: var(--text);
+}
+
+.hero__copy p {
+	margin: 0;
+}
+
+.hero__copy p + p {
+	margin-top: 0.85em;
+}
+
+.hero__copy strong {
+	color: var(--text-strong);
+	font-weight: 600;
+}
+
+.hero__copy a {
+	font-weight: 400;
+	text-decoration: underline;
+	text-decoration-color: rgba(212, 165, 236, 0.45);
+	text-underline-offset: 0.2em;
+	transition:
+		color 180ms ease,
+		text-decoration-color 180ms ease;
+}
+
+.hero__copy a:hover {
+	text-decoration-color: var(--link-hover);
+}
+
+.hero__cta {
+	margin-top: clamp(1.35rem, 3vh, 2rem);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+.cta__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	padding: 0.7rem 1.5rem;
+	border-radius: 4px;
+	border: 1px solid transparent;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	line-height: 1.2;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition:
+		background-color 180ms ease,
+		border-color 180ms ease,
+		color 180ms ease,
+		box-shadow 180ms ease,
+		transform 180ms ease;
+}
+
+.btn--primary {
+	background-color: var(--accent);
+	border-color: var(--accent);
+	color: var(--text-strong);
+}
+
+.btn--primary:hover {
+	background-color: var(--accent-hover);
+	border-color: var(--accent-hover);
+	color: var(--text-strong);
+	box-shadow: 0 8px 24px rgba(145, 77, 179, 0.45);
+	transform: translateY(-1px);
+}
+
+.btn--outline {
+	background-color: var(--surface-outline);
+	border-color: var(--border-subtle);
+	color: var(--text);
+}
+
+.btn--outline:hover {
+	background-color: var(--surface-outline-hover);
+	border-color: var(--link);
+	color: var(--text-strong);
+	transform: translateY(-1px);
+}
+
+.cta__meta {
+	margin: 0;
+	color: var(--text-muted);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.cta__meta a {
+	font-weight: 400;
+	text-decoration: underline;
+	text-decoration-color: rgba(212, 165, 236, 0.4);
+	text-underline-offset: 0.2em;
+}
+
+.hero__badges {
+	margin-top: clamp(1.1rem, 2.4vh, 1.5rem);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.hero__badges a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: 0.125rem;
+	transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.hero__badges a:hover {
+	transform: translateY(-1px);
+	opacity: 0.92;
+}
+
+.hero__badges img {
+	display: block;
+	height: 20px;
+	width: auto;
+}
+
+.site-footer {
+	width: 100%;
+	padding: 0.5rem 1.25rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	text-align: center;
+}
+
+.footer-icons {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+}
+
+.footer-icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	color: rgba(255, 255, 255, 0.85);
+	transition:
+		color 200ms ease,
+		transform 200ms ease;
+}
+
+.footer-icons a:hover {
+	color: var(--link);
+	transform: translateY(-1px);
+}
+
+.footer-icons svg {
+	width: 22px;
+	height: 22px;
+	fill: currentColor;
+}
+
+.footer-copy {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.65);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.footer-copy a {
+	color: rgba(212, 165, 236, 0.8);
+	text-decoration: none;
+	transition: color 180ms ease;
+}
+
+.footer-copy a:hover {
+	color: var(--text-strong);
+}
+
+@media (max-width: 560px) {
+	.cta__buttons {
+		width: 100%;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.btn {
+		width: 100%;
+		white-space: normal;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition: none !important;
+	}
+}
