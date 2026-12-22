@@ -38,6 +38,20 @@
 			href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap"
 		/>
 		<link rel="stylesheet" href="./styles.css" />
+		<script>
+			if (location.hostname === 'gitlens.amod.io') {
+				const s = document.createElement('script');
+				s.async = true;
+				s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6MVMB0W1HH';
+				document.head.appendChild(s);
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					window.dataLayer.push(arguments);
+				}
+				gtag('js', new Date());
+				gtag('config', 'G-6MVMB0W1HH');
+			}
+		</script>
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to main content</a>
