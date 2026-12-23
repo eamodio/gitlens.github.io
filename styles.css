@@ -261,6 +261,98 @@ a:hover {
 	width: auto;
 }
 
+.creator-card {
+	position: relative;
+	margin-top: clamp(1.1rem, 2.6vh, 1.75rem);
+	width: 100%;
+	max-width: 640px;
+	padding: 1.1rem 1.35rem;
+	border-radius: 12px;
+	corner-shape: squircle;
+	border: 1px solid transparent;
+	background:
+		radial-gradient(circle at 92% 0%, rgba(186, 125, 217, 0.22), transparent 55%) padding-box,
+		linear-gradient(135deg, rgba(24, 6, 46, 0.88), rgba(14, 2, 29, 0.82)) padding-box,
+		linear-gradient(135deg, rgba(212, 165, 236, 0.55), rgba(145, 77, 179, 0.22) 55%, rgba(125, 211, 252, 0.35))
+			border-box;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	box-shadow:
+		0 14px 36px rgba(6, 0, 16, 0.5),
+		inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	text-align: left;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.35rem;
+	color: inherit;
+	transition:
+		transform 200ms ease,
+		box-shadow 200ms ease;
+}
+
+.creator-card:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		0 18px 42px rgba(6, 0, 16, 0.6),
+		0 0 28px rgba(145, 77, 179, 0.26),
+		inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.creator-card__text {
+	min-width: 0;
+}
+
+.creator-card__title {
+	margin: 0 0 0.25rem;
+	font-size: 1.08rem;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--text-strong);
+}
+
+.creator-card__copy {
+	margin: 0;
+	font-size: 0.93rem;
+	line-height: 1.5;
+	color: var(--text-muted);
+}
+
+.creator-card__cta {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 40px;
+	padding: 0.5rem 1.05rem;
+	border-radius: 8px;
+	corner-shape: squircle;
+	border: 1px solid rgba(212, 165, 236, 0.4);
+	background: rgba(145, 77, 179, 0.24);
+	color: var(--text-strong);
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	transition:
+		background-color 180ms ease,
+		border-color 180ms ease,
+		box-shadow 180ms ease;
+}
+
+.creator-card:hover .creator-card__cta {
+	background: var(--accent);
+	border-color: var(--link);
+	box-shadow: 0 6px 20px rgba(145, 77, 179, 0.45);
+}
+
+.creator-card__arrow {
+	transition: transform 180ms ease;
+}
+
+.creator-card:hover .creator-card__arrow {
+	transform: translateX(3px);
+}
+
 .site-footer {
 	width: 100%;
 	padding: 0.5rem 1.25rem 1.5rem;
@@ -333,6 +425,15 @@ a:hover {
 	.btn {
 		width: 100%;
 		white-space: normal;
+	}
+
+	.creator-card {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.creator-card__cta {
+		justify-content: center;
 	}
 }
 
